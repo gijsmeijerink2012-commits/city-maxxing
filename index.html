@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#17212b">
   <title>City Maxxing</title>
-  <link rel="stylesheet" href="style.css?v=9">
+  <link rel="stylesheet" href="style.css?v=10">
 </head>
 <body>
   <header class="topbar">
@@ -23,11 +23,11 @@
   <main class="layout">
     <section class="city-panel panel">
       <div class="panel-heading">
-        <div><p class="eyebrow">JOUW WERELD</p><h2>Starter Village</h2></div>
+        <div><p class="eyebrow">JOUW WERELD · LIVE SIMULATIE</p><h2>Starter Village</h2></div>
         <div class="city-actions"><span class="level-pill">⭐ Level <b id="level">1</b></span><button id="collect-tax" class="tax-button">💸 Belastingen innen</button></div>
       </div>
       <p class="help-text" id="status">Kies een gebouw of weg en klik daarna op een vakje.</p>
-      <div class="map-wrap"><div id="city-grid" aria-label="Stadsraster"></div></div>
+      <div class="map-scene"><div class="map-sun"></div><div class="map-wrap"><div id="city-grid" aria-label="Stadsraster"></div></div><div class="map-hint">✦ Bouw je droomstad, tegel voor tegel</div></div>
       <div class="map-legend"><span><i class="legend grass"></i> Gras</span><span><i class="legend road"></i> Weg</span><span><i class="legend building"></i> Gebouw</span></div>
     </section>
 
@@ -60,6 +60,6 @@
     </aside>
   </main>
   <footer>City Maxxing <span>•</span> Jouw stad, jouw regels</footer>
-  <script src="game.js?v=9"></script>
+  <script src="game.js?v=10"></script>
 </body>
 </html>
