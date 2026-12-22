@@ -112,3 +112,31 @@ button:active {
         transform: scale(1);
     }
 }
+
+#city-grid {
+    display: grid;
+    grid-template-columns: repeat(8, 65px);
+    grid-template-rows: repeat(8, 65px);
+    gap: 3px;
+    padding: 10px;
+    background: #347d49;
+    border-radius: 10px;
+    width: fit-content;
+    margin: 15px auto;
+}
+
+.city-tile {
+    width: 65px;
+    height: 65px;
+    background: #65b957;
+    border: 1px solid #4b9b48;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 35px;
+    cursor: pointer;
+}
+
+.city-tile:hover {
+    background: #82d46d;
+}
