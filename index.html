@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#17212b">
   <title>City Maxxing</title>
-  <link rel="stylesheet" href="style.css?v=6">
+  <link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
   <header class="topbar">
@@ -15,6 +15,7 @@
       <div class="stat"><span>📈 Inkomen</span><strong id="income">€0/sec</strong></div>
       <div class="stat"><span>🏠 Gebouwen</span><strong id="houses">0</strong></div>
       <div class="stat"><span>🛣️ Wegen</span><strong id="roads">0</strong></div>
+      <div class="stat"><span>👥 Inwoners</span><strong id="population">0</strong></div>
     </div>
   </header>
 
@@ -22,7 +23,7 @@
     <section class="city-panel panel">
       <div class="panel-heading">
         <div><p class="eyebrow">JOUW WERELD</p><h2>Starter Village</h2></div>
-        <span class="level-pill">⭐ Level <b id="level">1</b></span>
+        <div class="city-actions"><span class="level-pill">⭐ Level <b id="level">1</b></span><button id="collect-tax" class="tax-button">💸 Belastingen innen</button></div>
       </div>
       <p class="help-text" id="status">Kies een gebouw of weg en klik daarna op een vakje.</p>
       <div class="map-wrap"><div id="city-grid" aria-label="Stadsraster"></div></div>
@@ -55,6 +56,6 @@
     </aside>
   </main>
   <footer>City Maxxing <span>•</span> Jouw stad, jouw regels</footer>
-  <script src="game.js?v=6"></script>
+  <script src="game.js?v=7"></script>
 </body>
 </html>
