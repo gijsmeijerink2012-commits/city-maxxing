@@ -5,6 +5,7 @@
   const GRID_SIZE = 10;
   const catalog = {
     road: { emoji: "🛣️", cost: 10, income: 0, label: "Weg" },
+    park: { emoji: "🌳", cost: 150, income: 0, label: "Park" },
     house: { emoji: "🏠", cost: 50, income: 5, label: "Huis" },
     shop: { emoji: "🏪", cost: 200, income: 15, label: "Winkel" },
     office: { emoji: "🏢", cost: 500, income: 35, label: "Kantoor" },
@@ -24,7 +25,7 @@
   const grid = $("city-grid");
 
   function counts() {
-    const result = { road: 0, house: 0, shop: 0, office: 0, factory: 0 };
+    const result = { road: 0, park: 0, house: 0, shop: 0, office: 0, factory: 0 };
     tiles.forEach(type => { if (type && result[type] !== undefined) result[type]++; });
     return result;
   }
@@ -87,10 +88,12 @@
     const c = counts();
     $("money").textContent = "€" + Math.floor(money).toLocaleString("nl-NL");
     $("income").textContent = "€" + totalIncome().toLocaleString("nl-NL") + "/sec";
-    $("houses").textContent = c.house + c.shop + c.office + c.factory;
+    $("houses").textContent = c.house + c.shop + c.office + c.factory + c.park;
     $("roads").textContent = c.road;
     const population = c.house * 4 + c.shop * 2 + c.office * 5 + c.factory * 3;
     $("population").textContent = population.toLocaleString("nl-NL");
+    const happiness = Math.min(100, 50 + c.park * 10);
+    $("happiness").textContent = happiness + "%";
     const taxButton = $("collect-tax");
     const taxRemaining = Math.ceil(Math.max(0, nextTaxAt - Date.now()) / 1000);
     taxButton.disabled = taxRemaining > 0;
@@ -103,6 +106,7 @@
     $("mission-houses").textContent = (c.house >= 3 ? "✅" : "⬜") + " Bouw 3 huizen (" + c.house + "/3)";
     $("mission-roads").textContent = (c.road >= 5 ? "✅" : "⬜") + " Leg 5 wegtegels aan (" + c.road + "/5)";
     $("mission-shop").textContent = (c.shop >= 1 ? "✅" : "⬜") + " Bouw je eerste winkel (" + c.shop + "/1)";
+    $("mission-park").textContent = (c.park >= 1 ? "✅" : "⬜") + " Bouw je eerste park (" + c.park + "/1)";
     document.querySelectorAll("[data-build]").forEach(button => {
       button.classList.toggle("selected", button.dataset.build === selected);
     });
