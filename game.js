@@ -1,5 +1,5 @@
-
 let money = 100;
+let selectedBuilding = null;
 
 const buildings = {
     house: { name: "🏠", cost: 50, income: 5, count: 0 },
@@ -28,6 +28,8 @@ function updateUI() {
 function buildBuilding(type) {
     const building = buildings[type];
 
+    if (!building) return;
+
     if (money < building.cost) {
         alert("Je hebt niet genoeg geld!");
         return;
@@ -51,12 +53,10 @@ function buildHouse() {
     buildBuilding("house");
 }
 
-setInterval(() => {
-    money += getIncome();
-    updateUI();
-}, 1000);
-
-updateUI();
+function selectRoad() {
+    selectedBuilding = "road";
+    alert("Weg geselecteerd! Klik op een groen vakje.");
+}
 
 // Maak het stadsraster
 const grid = document.getElementById("city-grid");
@@ -68,7 +68,11 @@ for (let i = 0; i < 64; i++) {
     tile.dataset.type = "grass";
 
     tile.addEventListener("click", () => {
-        if (tile.dataset.type === "road") {
+        if (selectedBuilding !== "road") {
+            return;
+        }
+
+        if (tile.dataset.type !== "grass") {
             return;
         }
 
@@ -86,6 +90,10 @@ for (let i = 0; i < 64; i++) {
 
     grid.appendChild(tile);
 }
-function selectRoad() {
-    alert("Klik op een groen vakje om daar een weg te bouwen!");
-}
+
+setInterval(() => {
+    money += getIncome();
+    updateUI();
+}, 1000);
+
+updateUI();
