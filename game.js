@@ -57,3 +57,32 @@ setInterval(() => {
 }, 1000);
 
 updateUI();
+
+// Maak het stadsraster
+const grid = document.getElementById("city-grid");
+
+for (let i = 0; i < 64; i++) {
+    const tile = document.createElement("div");
+
+    tile.className = "city-tile";
+    tile.dataset.type = "grass";
+
+    tile.addEventListener("click", () => {
+        if (tile.dataset.type === "road") {
+            return;
+        }
+
+        if (money < 10) {
+            alert("Je hebt niet genoeg geld!");
+            return;
+        }
+
+        money -= 10;
+        tile.dataset.type = "road";
+        tile.textContent = "🛣️";
+
+        updateUI();
+    });
+
+    grid.appendChild(tile);
+}
