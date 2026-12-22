@@ -18,6 +18,7 @@
   let incomeUpgradeBought = false;
   let buildUpgradeBought = false;
   let tiles = Array(GRID_SIZE * GRID_SIZE).fill(null);
+  let nextTaxAt = 0;
 
   const $ = id => document.getElementById(id);
   const grid = $("city-grid");
@@ -41,7 +42,7 @@
     try {
       localStorage.setItem(SAVE_KEY, JSON.stringify({
         money, tiles, incomeMultiplier, buildDiscount,
-        incomeUpgradeBought, buildUpgradeBought, savedAt: Date.now()
+        incomeUpgradeBought, buildUpgradeBought, nextTaxAt, savedAt: Date.now()
       }));
     } catch (error) {
       console.warn("Opslaan is niet gelukt:", error);
@@ -60,6 +61,7 @@
       buildDiscount = data.buildUpgradeBought ? 0.9 : 1;
       incomeUpgradeBought = Boolean(data.incomeUpgradeBought);
       buildUpgradeBought = Boolean(data.buildUpgradeBought);
+      nextTaxAt = Number.isFinite(data.nextTaxAt) ? data.nextTaxAt : 0;
       const elapsedSeconds = Math.min(8 * 60 * 60, Math.max(0, (Date.now() - (data.savedAt || Date.now())) / 1000));
       money += Math.floor(totalIncome() * elapsedSeconds * 0.5);
     } catch (error) {
@@ -87,6 +89,12 @@
     $("income").textContent = "€" + totalIncome().toLocaleString("nl-NL") + "/sec";
     $("houses").textContent = c.house + c.shop + c.office + c.factory;
     $("roads").textContent = c.road;
+    const population = c.house * 4 + c.shop * 2 + c.office * 5 + c.factory * 3;
+    $("population").textContent = population.toLocaleString("nl-NL");
+    const taxButton = $("collect-tax");
+    const taxRemaining = Math.ceil(Math.max(0, nextTaxAt - Date.now()) / 1000);
+    taxButton.disabled = taxRemaining > 0;
+    taxButton.textContent = taxRemaining > 0 ? "⏳ Nog " + taxRemaining + "s" : "💸 Belastingen innen";
     $("level").textContent = 1 + Math.floor((c.house + c.shop + c.office + c.factory) / 5);
     $("upgrade-income").textContent = incomeUpgradeBought ? "Gekocht" : "€500";
     $("upgrade-build").textContent = buildUpgradeBought ? "Gekocht" : "€400";
@@ -137,6 +145,17 @@
       $("status").textContent = catalog[selected].label + " geselecteerd. Klik op een leeg vakje.";
       updateUI();
     });
+  });
+
+  $("collect-tax").addEventListener("click", () => {
+    if (Date.now() < nextTaxAt) return;
+    const c = counts();
+    const population = c.house * 4 + c.shop * 2 + c.office * 5 + c.factory * 3;
+    const bonus = Math.max(25, population * 3 + totalIncome() * 5);
+    money += bonus;
+    nextTaxAt = Date.now() + 30000;
+    $("status").textContent = "Belastingen geïnd: +€" + bonus.toLocaleString("nl-NL") + "!";
+    updateUI(); save();
   });
 
   $("upgrade-income").addEventListener("click", () => {
