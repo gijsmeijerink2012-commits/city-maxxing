@@ -81,19 +81,28 @@ main {
 
 button {
     width: 100%;
-    padding: 15px;
-    border: none;
-    border-radius: 10px;
-    background: #55e6a5;
-    color: #17212b;
+    padding: 16px;
+    margin-bottom: 12px;
+    border: 2px solid #55e6a5;
+    border-radius: 12px;
+    background: #34495e;
+    color: white;
     font-weight: bold;
     font-size: 16px;
     cursor: pointer;
+    transition: 0.2s;
 }
 
 button:hover {
-    background: #35c98a;
+    background: #55e6a5;
+    color: #17212b;
+    transform: scale(1.03);
 }
+
+button:active {
+    transform: scale(0.97);
+}
+
 
 @keyframes appear {
     from {
