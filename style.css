@@ -40,3 +40,7 @@ h2 { margin: 0; font-size: 21px; }
 footer { padding: 12px; text-align: center; color: #78909c; font-size: 11px; } footer span { padding: 0 5px; color: #65e6aa; }
 @media (max-width: 850px) { .layout { grid-template-columns: 1fr; padding: 14px; }.sidebar { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }.city-panel { min-width: 0; } }
 @media (max-width: 480px) { .topbar { padding: 14px; }.stats { width: 100%; }.stat { flex: 1; min-width: 42%; } #city-grid { grid-template-columns: repeat(10, 40px); grid-template-rows: repeat(10, 40px); }.city-tile { width: 40px; height: 40px; font-size: 22px; }.panel { padding: 14px; } }
+.city-actions { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; justify-content: flex-end; }
+.tax-button { padding: 8px 11px; color: #17212b; background: #ffd477; border: 0; border-radius: 9px; font-size: 11px; font-weight: 800; cursor: pointer; }
+.tax-button:disabled { opacity: .48; cursor: not-allowed; }
+@media (max-width: 480px) { .city-actions { justify-content: flex-start; } }
