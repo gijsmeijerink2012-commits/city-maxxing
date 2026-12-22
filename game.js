@@ -86,3 +86,6 @@ for (let i = 0; i < 64; i++) {
 
     grid.appendChild(tile);
 }
+function selectRoad() {
+    alert("Klik op een groen vakje om daar een weg te bouwen!");
+}
