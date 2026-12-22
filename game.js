@@ -7,6 +7,7 @@
     road: { emoji: "🛣️", cost: 10, income: 0, label: "Weg" },
     park: { emoji: "🌳", cost: 150, income: 0, label: "Park" },
     house: { emoji: "🏠", cost: 50, income: 5, label: "Huis" },
+    apartment: { emoji: "🏬", cost: 300, income: 12, label: "Appartementen" },
     shop: { emoji: "🏪", cost: 200, income: 15, label: "Winkel" },
     office: { emoji: "🏢", cost: 500, income: 35, label: "Kantoor" },
     factory: { emoji: "🏭", cost: 1000, income: 75, label: "Fabriek" }
@@ -25,14 +26,14 @@
   const grid = $("city-grid");
 
   function counts() {
-    const result = { road: 0, park: 0, house: 0, shop: 0, office: 0, factory: 0 };
+    const result = { road: 0, park: 0, house: 0, apartment: 0, shop: 0, office: 0, factory: 0 };
     tiles.forEach(type => { if (type && result[type] !== undefined) result[type]++; });
     return result;
   }
 
   function totalIncome() {
     const c = counts();
-    return Math.floor((c.house * 5 + c.shop * 15 + c.office * 35 + c.factory * 75) * incomeMultiplier);
+    return Math.floor((c.house * 5 + c.apartment * 12 + c.shop * 15 + c.office * 35 + c.factory * 75) * incomeMultiplier);
   }
 
   function price(type) {
@@ -88,9 +89,9 @@
     const c = counts();
     $("money").textContent = "€" + Math.floor(money).toLocaleString("nl-NL");
     $("income").textContent = "€" + totalIncome().toLocaleString("nl-NL") + "/sec";
-    $("houses").textContent = c.house + c.shop + c.office + c.factory + c.park;
+    $("houses").textContent = c.house + c.apartment + c.shop + c.office + c.factory + c.park;
     $("roads").textContent = c.road;
-    const population = c.house * 4 + c.shop * 2 + c.office * 5 + c.factory * 3;
+    const population = c.house * 4 + c.apartment * 12 + c.shop * 2 + c.office * 5 + c.factory * 3;
     $("population").textContent = population.toLocaleString("nl-NL");
     const happiness = Math.min(100, 50 + c.park * 10);
     $("happiness").textContent = happiness + "%";
