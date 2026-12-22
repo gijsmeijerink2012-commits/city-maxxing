@@ -1,52 +1,60 @@
-
 <!DOCTYPE html>
 <html lang="nl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>City Maxxing</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#17212b">
+  <title>City Maxxing</title>
+  <link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-icon">🏙️</span><div><h1>CITY MAXXING</h1><p>Bouw jouw eigen wereld</p></div></div>
+    <div class="stats">
+      <div class="stat"><span>💰 Geld</span><strong id="money">€500</strong></div>
+      <div class="stat"><span>📈 Inkomen</span><strong id="income">€0/sec</strong></div>
+      <div class="stat"><span>🏠 Gebouwen</span><strong id="houses">0</strong></div>
+      <div class="stat"><span>🛣️ Wegen</span><strong id="roads">0</strong></div>
+    </div>
+  </header>
 
-    <header>
-        <h1>🏙️ CITY MAXXING</h1>
-        <div class="stats">
-            <span>💰 Geld: <b id="money">€100</b></span>
-            <span>🏠 Huizen: <b id="houses">0</b></span>
-            <span>📈 Inkomen: €<b id="income">0</b>/sec</span>
-        </div>
-    </header>
+  <main class="layout">
+    <section class="city-panel panel">
+      <div class="panel-heading">
+        <div><p class="eyebrow">JOUW WERELD</p><h2>Starter Village</h2></div>
+        <span class="level-pill">⭐ Level <b id="level">1</b></span>
+      </div>
+      <p class="help-text" id="status">Kies een gebouw of weg en klik daarna op een vakje.</p>
+      <div class="map-wrap"><div id="city-grid" aria-label="Stadsraster"></div></div>
+      <div class="map-legend"><span><i class="legend grass"></i> Gras</span><span><i class="legend road"></i> Weg</span><span><i class="legend building"></i> Gebouw</span></div>
+    </section>
 
-    <main>
-      <section id="city">
-    <h2>Jouw stad</h2>
-    <div id="city-grid"></div>
-</section>
+    <aside class="sidebar">
+      <section class="panel build-menu">
+        <div class="panel-heading"><div><p class="eyebrow">ONTWIKKEL JE STAD</p><h2>🏗️ Bouwen</h2></div></div>
+        <p class="section-note">Selecteer iets en plaats het op de kaart.</p>
+        <button class="build-button selected" data-build="road"><span class="build-emoji">🛣️</span><span class="build-info"><b>Weg</b><small>Verbind je stad</small></span><strong>€10</strong></button>
+        <button class="build-button" data-build="house"><span class="build-emoji">🏠</span><span class="build-info"><b>Huis</b><small>+€5 per seconde</small></span><strong>€50</strong></button>
+        <button class="build-button" data-build="shop"><span class="build-emoji">🏪</span><span class="build-info"><b>Winkel</b><small>+€15 per seconde</small></span><strong>€200</strong></button>
+        <button class="build-button" data-build="office"><span class="build-emoji">🏢</span><span class="build-info"><b>Kantoor</b><small>+€35 per seconde</small></span><strong>€500</strong></button>
+        <button class="build-button" data-build="factory"><span class="build-emoji">🏭</span><span class="build-info"><b>Fabriek</b><small>+€75 per seconde</small></span><strong>€1.000</strong></button>
+      </section>
 
-       <section class="build-menu">
-    <h2>🏗️ Bouwmenu</h2>
-<button onclick="selectRoad()">
-    🛣️ Weg (€10)
-</button>
-    <button onclick="buildBuilding('house')">
-        🏠 Huis (€50)
-    </button>
-
-    <button onclick="buildBuilding('shop')">
-        🏪 Winkel (€200)
-    </button>
-
-    <button onclick="buildBuilding('office')">
-        🏢 Kantoor (€500)
-    </button>
-
-    <button onclick="buildBuilding('factory')">
-        🏭 Fabriek (€1.000)
-    </button>
-</section>
-    </main>
-
-<script src="./game.js?v=4"></script>
+      <section class="panel upgrade-panel">
+        <p class="eyebrow">STADSONTWIKKELING</p><h2>⬆️ Upgrades</h2>
+        <div class="upgrade-row"><div><b>Betere economie</b><small>+25% inkomsten</small></div><button id="upgrade-income" class="upgrade-button">€500</button></div>
+        <div class="upgrade-row"><div><b>Sneller bouwen</b><small>Alle gebouwen -10% goedkoper</small></div><button id="upgrade-build" class="upgrade-button">€400</button></div>
+      </section>
+      <section class="panel mission-panel">
+        <p class="eyebrow">EERSTE DOELEN</p><h2>🎯 Missies</h2>
+        <p id="mission-houses">⬜ Bouw 3 huizen</p>
+        <p id="mission-roads">⬜ Leg 5 wegtegels aan</p>
+        <p id="mission-shop">⬜ Bouw je eerste winkel</p>
+      </section>
+      <button id="reset-save" class="reset-button">Wis opgeslagen spel</button>
+    </aside>
+  </main>
+  <footer>City Maxxing <span>•</span> Jouw stad, jouw regels</footer>
+  <script src="game.js?v=6"></script>
 </body>
 </html>
