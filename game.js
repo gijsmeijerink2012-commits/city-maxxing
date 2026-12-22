@@ -1,36 +1,58 @@
 
 let money = 100;
-let houses = 0;
-let income = 0;
+
+const buildings = {
+    house: { name: "🏠", cost: 50, income: 5, count: 0 },
+    shop: { name: "🏪", cost: 200, income: 15, count: 0 },
+    office: { name: "🏢", cost: 500, income: 35, count: 0 },
+    factory: { name: "🏭", cost: 1000, income: 75, count: 0 }
+};
+
+function getIncome() {
+    return Object.values(buildings).reduce(
+        (total, building) => total + building.count * building.income,
+        0
+    );
+}
 
 function updateUI() {
     document.getElementById("money").textContent = "€" + money;
-    document.getElementById("houses").textContent = houses;
-    document.getElementById("income").textContent = income;
+    document.getElementById("income").textContent = getIncome();
+
+    document.getElementById("houses").textContent =
+        Object.values(buildings).reduce(
+            (total, building) => total + building.count, 0
+        );
+}
+
+function buildBuilding(type) {
+    const building = buildings[type];
+
+    if (money < building.cost) {
+        alert("Je hebt niet genoeg geld!");
+        return;
+    }
+
+    money -= building.cost;
+    building.count++;
+
+    const city = document.getElementById("city");
+    const item = document.createElement("div");
+
+    item.className = "house";
+    item.textContent = building.name;
+    item.title = building.name;
+
+    city.appendChild(item);
+    updateUI();
 }
 
 function buildHouse() {
-    if (money >= 50) {
-        money -= 50;
-        houses++;
-        income += 5;
-
-        const city = document.getElementById("city");
-
-        const house = document.createElement("div");
-        house.className = "house";
-        house.textContent = "🏠";
-
-        city.appendChild(house);
-
-        updateUI();
-    } else {
-        alert("Je hebt niet genoeg geld!");
-    }
+    buildBuilding("house");
 }
 
 setInterval(() => {
-    money += income;
+    money += getIncome();
     updateUI();
 }, 1000);
 
