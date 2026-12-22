@@ -1,19 +1,105 @@
 
+* {
+    box-sizing: border-box;
+}
+
 body {
     margin: 0;
     font-family: Arial, sans-serif;
     background: #17212b;
     color: white;
+}
+
+header {
+    background: #202f3d;
+    padding: 20px;
     text-align: center;
+    border-bottom: 3px solid #55e6a5;
 }
 
 h1 {
-    margin-top: 100px;
-    font-size: 48px;
     color: #55e6a5;
+    font-size: 36px;
+    margin: 5px;
 }
 
-p {
-    font-size: 20px;
-    color: #cbd5e1;
+.stats {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 30px;
+    margin-top: 20px;
+    font-size: 18px;
+}
+
+main {
+    padding: 25px;
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+#city {
+    flex: 3;
+    min-width: 280px;
+    min-height: 450px;
+    background: #398b55;
+    border: 5px solid #286b40;
+    border-radius: 15px;
+    padding: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    gap: 15px;
+}
+
+#city h2 {
+    width: 100%;
+    margin-top: 0;
+}
+
+#city p {
+    width: 100%;
+}
+
+.house {
+    font-size: 55px;
+    background: #ffffff33;
+    border-radius: 12px;
+    padding: 10px;
+    animation: appear 0.3s ease;
+}
+
+.build-menu {
+    flex: 1;
+    min-width: 220px;
+    background: #263746;
+    padding: 20px;
+    border-radius: 15px;
+    height: fit-content;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 10px;
+    background: #55e6a5;
+    color: #17212b;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #35c98a;
+}
+
+@keyframes appear {
+    from {
+        transform: scale(0);
+    }
+    to {
+        transform: scale(1);
+    }
 }
