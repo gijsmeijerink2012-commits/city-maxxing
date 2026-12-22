@@ -99,7 +99,7 @@
     const taxRemaining = Math.ceil(Math.max(0, nextTaxAt - Date.now()) / 1000);
     taxButton.disabled = taxRemaining > 0;
     taxButton.textContent = taxRemaining > 0 ? "⏳ Nog " + taxRemaining + "s" : "💸 Belastingen innen";
-    $("level").textContent = 1 + Math.floor((c.house + c.shop + c.office + c.factory) / 5);
+    $("level").textContent = 1 + Math.floor((c.house + c.apartment + c.shop + c.office + c.factory + c.park) / 5);
     $("upgrade-income").textContent = incomeUpgradeBought ? "Gekocht" : "€500";
     $("upgrade-build").textContent = buildUpgradeBought ? "Gekocht" : "€400";
     $("upgrade-income").disabled = incomeUpgradeBought || money < 500;
