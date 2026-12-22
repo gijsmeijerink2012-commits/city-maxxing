@@ -1,99 +1,177 @@
-let money = 100;
-let selectedBuilding = null;
+(() => {
+  "use strict";
 
-const buildings = {
-    house: { name: "🏠", cost: 50, income: 5, count: 0 },
-    shop: { name: "🏪", cost: 200, income: 15, count: 0 },
-    office: { name: "🏢", cost: 500, income: 35, count: 0 },
-    factory: { name: "🏭", cost: 1000, income: 75, count: 0 }
-};
+  const SAVE_KEY = "city-maxxing-save-v2";
+  const GRID_SIZE = 10;
+  const catalog = {
+    road: { emoji: "🛣️", cost: 10, income: 0, label: "Weg" },
+    house: { emoji: "🏠", cost: 50, income: 5, label: "Huis" },
+    shop: { emoji: "🏪", cost: 200, income: 15, label: "Winkel" },
+    office: { emoji: "🏢", cost: 500, income: 35, label: "Kantoor" },
+    factory: { emoji: "🏭", cost: 1000, income: 75, label: "Fabriek" }
+  };
 
-function getIncome() {
-    return Object.values(buildings).reduce(
-        (total, building) => total + building.count * building.income,
-        0
-    );
-}
+  let money = 500;
+  let selected = "road";
+  let incomeMultiplier = 1;
+  let buildDiscount = 1;
+  let incomeUpgradeBought = false;
+  let buildUpgradeBought = false;
+  let tiles = Array(GRID_SIZE * GRID_SIZE).fill(null);
 
-function updateUI() {
-    document.getElementById("money").textContent = "€" + money;
-    document.getElementById("income").textContent = getIncome();
+  const $ = id => document.getElementById(id);
+  const grid = $("city-grid");
 
-    document.getElementById("houses").textContent =
-        Object.values(buildings).reduce(
-            (total, building) => total + building.count, 0
-        );
-}
+  function counts() {
+    const result = { road: 0, house: 0, shop: 0, office: 0, factory: 0 };
+    tiles.forEach(type => { if (type && result[type] !== undefined) result[type]++; });
+    return result;
+  }
 
-function buildBuilding(type) {
-    const building = buildings[type];
+  function totalIncome() {
+    const c = counts();
+    return Math.floor((c.house * 5 + c.shop * 15 + c.office * 35 + c.factory * 75) * incomeMultiplier);
+  }
 
-    if (!building) return;
+  function price(type) {
+    return Math.ceil(catalog[type].cost * (type === "road" ? 1 : buildDiscount));
+  }
 
-    if (money < building.cost) {
-        alert("Je hebt niet genoeg geld!");
-        return;
+  function save() {
+    try {
+      localStorage.setItem(SAVE_KEY, JSON.stringify({
+        money, tiles, incomeMultiplier, buildDiscount,
+        incomeUpgradeBought, buildUpgradeBought, savedAt: Date.now()
+      }));
+    } catch (error) {
+      console.warn("Opslaan is niet gelukt:", error);
     }
+  }
 
-    money -= building.cost;
-    building.count++;
+  function load() {
+    try {
+      const raw = localStorage.getItem(SAVE_KEY);
+      if (!raw) return;
+      const data = JSON.parse(raw);
+      if (!Array.isArray(data.tiles) || data.tiles.length !== GRID_SIZE * GRID_SIZE) return;
+      money = Number.isFinite(data.money) ? Math.max(0, data.money) : 500;
+      tiles = data.tiles.map(type => Object.hasOwn(catalog, type) ? type : null);
+      incomeMultiplier = data.incomeUpgradeBought ? 1.25 : 1;
+      buildDiscount = data.buildUpgradeBought ? 0.9 : 1;
+      incomeUpgradeBought = Boolean(data.incomeUpgradeBought);
+      buildUpgradeBought = Boolean(data.buildUpgradeBought);
+      const elapsedSeconds = Math.min(8 * 60 * 60, Math.max(0, (Date.now() - (data.savedAt || Date.now())) / 1000));
+      money += Math.floor(totalIncome() * elapsedSeconds * 0.5);
+    } catch (error) {
+      console.warn("Opslagbestand kon niet worden gelezen:", error);
+    }
+  }
 
-    const city = document.getElementById("city");
-    const item = document.createElement("div");
-
-    item.className = "house";
-    item.textContent = building.name;
-    item.title = building.name;
-
-    city.appendChild(item);
-    updateUI();
-}
-
-function buildHouse() {
-    buildBuilding("house");
-}
-
-function selectRoad() {
-    selectedBuilding = "road";
-    alert("Weg geselecteerd! Klik op een groen vakje.");
-}
-
-// Maak het stadsraster
-const grid = document.getElementById("city-grid");
-
-for (let i = 0; i < 64; i++) {
-    const tile = document.createElement("div");
-
-    tile.className = "city-tile";
-    tile.dataset.type = "grass";
-
-    tile.addEventListener("click", () => {
-        if (selectedBuilding !== "road") {
-            return;
-        }
-
-        if (tile.dataset.type !== "grass") {
-            return;
-        }
-
-        if (money < 10) {
-            alert("Je hebt niet genoeg geld!");
-            return;
-        }
-
-        money -= 10;
-        tile.dataset.type = "road";
-        tile.textContent = "🛣️";
-
-        updateUI();
+  function renderGrid() {
+    grid.innerHTML = "";
+    tiles.forEach((type, index) => {
+      const tile = document.createElement("button");
+      tile.type = "button";
+      tile.className = "city-tile" + (type === "road" ? " road" : type ? " building" : "");
+      tile.textContent = type ? catalog[type].emoji : "";
+      tile.title = type ? catalog[type].label : "Leeg grasveld";
+      tile.setAttribute("aria-label", "Vakje " + (index + 1) + ": " + (type ? catalog[type].label : "leeg grasveld"));
+      tile.addEventListener("click", () => place(index));
+      grid.appendChild(tile);
     });
+  }
 
-    grid.appendChild(tile);
-}
+  function updateUI() {
+    const c = counts();
+    $("money").textContent = "€" + Math.floor(money).toLocaleString("nl-NL");
+    $("income").textContent = "€" + totalIncome().toLocaleString("nl-NL") + "/sec";
+    $("houses").textContent = c.house + c.shop + c.office + c.factory;
+    $("roads").textContent = c.road;
+    $("level").textContent = 1 + Math.floor((c.house + c.shop + c.office + c.factory) / 5);
+    $("upgrade-income").textContent = incomeUpgradeBought ? "Gekocht" : "€500";
+    $("upgrade-build").textContent = buildUpgradeBought ? "Gekocht" : "€400";
+    $("upgrade-income").disabled = incomeUpgradeBought || money < 500;
+    $("upgrade-build").disabled = buildUpgradeBought || money < 400;
+    $("mission-houses").textContent = (c.house >= 3 ? "✅" : "⬜") + " Bouw 3 huizen (" + c.house + "/3)";
+    $("mission-roads").textContent = (c.road >= 5 ? "✅" : "⬜") + " Leg 5 wegtegels aan (" + c.road + "/5)";
+    $("mission-shop").textContent = (c.shop >= 1 ? "✅" : "⬜") + " Bouw je eerste winkel (" + c.shop + "/1)";
+    document.querySelectorAll("[data-build]").forEach(button => {
+      button.classList.toggle("selected", button.dataset.build === selected);
+    });
+  }
 
-setInterval(() => {
-    money += getIncome();
+  function place(index) {
+    if (tiles[index]) {
+      $("status").textContent = "Dit vakje is al bezet. Kies een leeg vakje.";
+      return;
+    }
+    const type = selected;
+    const cost = price(type);
+    if (money < cost) {
+      $("status").textContent = "Je hebt niet genoeg geld voor " + catalog[type].label + ".";
+      return;
+    }
+    if (type !== "road" && !hasAdjacentRoad(index)) {
+      $("status").textContent = "Plaats eerst een weg naast dit vakje.";
+      return;
+    }
+    money -= cost;
+    tiles[index] = type;
+    $("status").textContent = catalog[type].label + " geplaatst! Goed bezig.";
+    renderGrid();
     updateUI();
-}, 1000);
+    save();
+  }
 
-updateUI();
+  function hasAdjacentRoad(index) {
+    const row = Math.floor(index / GRID_SIZE);
+    const col = index % GRID_SIZE;
+    return [[row - 1, col], [row + 1, col], [row, col - 1], [row, col + 1]].some(([r, c]) =>
+      r >= 0 && r < GRID_SIZE && c >= 0 && c < GRID_SIZE && tiles[r * GRID_SIZE + c] === "road"
+    );
+  }
+
+  document.querySelectorAll("[data-build]").forEach(button => {
+    button.addEventListener("click", () => {
+      selected = button.dataset.build;
+      $("status").textContent = catalog[selected].label + " geselecteerd. Klik op een leeg vakje.";
+      updateUI();
+    });
+  });
+
+  $("upgrade-income").addEventListener("click", () => {
+    if (incomeUpgradeBought || money < 500) return;
+    money -= 500;
+    incomeUpgradeBought = true;
+    incomeMultiplier = 1.25;
+    updateUI(); save();
+  });
+
+  $("upgrade-build").addEventListener("click", () => {
+    if (buildUpgradeBought || money < 400) return;
+    money -= 400;
+    buildUpgradeBought = true;
+    buildDiscount = 0.9;
+    updateUI(); save();
+  });
+
+  $("reset-save").addEventListener("click", () => {
+    if (!confirm("Weet je zeker dat je jouw opgeslagen stad wilt wissen?")) return;
+    localStorage.removeItem(SAVE_KEY);
+    money = 500; selected = "road"; incomeMultiplier = 1; buildDiscount = 1;
+    incomeUpgradeBought = false; buildUpgradeBought = false;
+    tiles = Array(GRID_SIZE * GRID_SIZE).fill(null);
+    renderGrid(); updateUI();
+    $("status").textContent = "Je begint een nieuwe stad!";
+  });
+
+  load();
+  renderGrid();
+  updateUI();
+  setInterval(() => {
+    money += totalIncome();
+    updateUI();
+    save();
+  }, 1000);
+  window.addEventListener("beforeunload", save);
+})();
