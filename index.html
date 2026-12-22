@@ -24,10 +24,25 @@
             <p>Bouw je eerste huizen!</p>
         </section>
 
-        <section class="build-menu">
-            <h2>🏗️ Bouwmenu</h2>
-            <button onclick="buildHouse()">🏠 Bouw huis (€50)</button>
-        </section>
+       <section class="build-menu">
+    <h2>🏗️ Bouwmenu</h2>
+
+    <button onclick="buildBuilding('house')">
+        🏠 Huis (€50)
+    </button>
+
+    <button onclick="buildBuilding('shop')">
+        🏪 Winkel (€200)
+    </button>
+
+    <button onclick="buildBuilding('office')">
+        🏢 Kantoor (€500)
+    </button>
+
+    <button onclick="buildBuilding('factory')">
+        🏭 Fabriek (€1.000)
+    </button>
+</section>
     </main>
 
     <script src="game.js"></script>
