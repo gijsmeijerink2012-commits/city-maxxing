@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#17212b">
   <title>City Maxxing</title>
-  <link rel="stylesheet" href="style.css?v=7">
+  <link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
   <header class="topbar">
@@ -16,6 +16,7 @@
       <div class="stat"><span>🏠 Gebouwen</span><strong id="houses">0</strong></div>
       <div class="stat"><span>🛣️ Wegen</span><strong id="roads">0</strong></div>
       <div class="stat"><span>👥 Inwoners</span><strong id="population">0</strong></div>
+      <div class="stat"><span>😊 Tevredenheid</span><strong id="happiness">50%</strong></div>
     </div>
   </header>
 
@@ -36,6 +37,7 @@
         <p class="section-note">Selecteer iets en plaats het op de kaart.</p>
         <button class="build-button selected" data-build="road"><span class="build-emoji">🛣️</span><span class="build-info"><b>Weg</b><small>Verbind je stad</small></span><strong>€10</strong></button>
         <button class="build-button" data-build="house"><span class="build-emoji">🏠</span><span class="build-info"><b>Huis</b><small>+€5 per seconde</small></span><strong>€50</strong></button>
+        <button class="build-button" data-build="park"><span class="build-emoji">🌳</span><span class="build-info"><b>Park</b><small>+10% tevredenheid</small></span><strong>€150</strong></button>
         <button class="build-button" data-build="shop"><span class="build-emoji">🏪</span><span class="build-info"><b>Winkel</b><small>+€15 per seconde</small></span><strong>€200</strong></button>
         <button class="build-button" data-build="office"><span class="build-emoji">🏢</span><span class="build-info"><b>Kantoor</b><small>+€35 per seconde</small></span><strong>€500</strong></button>
         <button class="build-button" data-build="factory"><span class="build-emoji">🏭</span><span class="build-info"><b>Fabriek</b><small>+€75 per seconde</small></span><strong>€1.000</strong></button>
@@ -51,11 +53,12 @@
         <p id="mission-houses">⬜ Bouw 3 huizen</p>
         <p id="mission-roads">⬜ Leg 5 wegtegels aan</p>
         <p id="mission-shop">⬜ Bouw je eerste winkel</p>
+        <p id="mission-park">⬜ Bouw je eerste park</p>
       </section>
       <button id="reset-save" class="reset-button">Wis opgeslagen spel</button>
     </aside>
   </main>
   <footer>City Maxxing <span>•</span> Jouw stad, jouw regels</footer>
-  <script src="game.js?v=7"></script>
+  <script src="game.js?v=8"></script>
 </body>
 </html>
